@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+    <link rel="stylesheet" type="text/css" href="/static/style.css" />
+</head>
+
+<body>
+    <h1>Todo List</h1>
+    <form action="/add" method="post">
+        <div>
+            <label for="todo-input">Todo</label>
+            <input name="title" id="todo-input" type="text" placeholder="Enter Todo" />
+            <br />
+            <button type="submit">Add</button>
+        </div>
+    </form>
+    {% for todo in todo_list %}
+    <div class="card">
+        <p>{{todo.id}} | {{todo.title}}</p>
+        {% if todo.complete == False%}
+        <span class="not-completed">Not Complete</span>
+        {%else%}
+        <span class="completed">Complete</span>
+        {% endif %}
+        <a class="update" href="/update/{{todo.id}}">Update</a>
+        <a class="remove" href="/delete/{{todo.id}}">Remove</a>
+    </div>
+    {% endfor %}
+</body>
+
+</html>
